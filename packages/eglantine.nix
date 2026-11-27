@@ -7,7 +7,7 @@ appimageTools.wrapType2 (finalAttrs: {
   version = "0.1.0-rc4";
 
   src = fetchurl {
-    url = "https://github.com/Djihads80/Eglantine/releases/download/v${finalAttrs.version}/eglantine-linux-x86_64-pgo.AppImage";
+    url = "https://github.com/Eglantine-Community/Eglantine/releases/download/v${finalAttrs.version}/eglantine-linux-x86_64-pgo.AppImage";
     hash = "sha256-5Zk9Dp56ujru5pOQaDj0PsU35HkygN1XLzcS90q68oM=";
   };
 
