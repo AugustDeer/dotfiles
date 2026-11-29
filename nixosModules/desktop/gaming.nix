@@ -22,6 +22,7 @@ in
     };
 
     users.users.${config.my.userName}.packages = [
+      pkgs.bs-manager
       pkgs.faugus-launcher
       pkgs.heroic
       pkgs.dolphin-emu
