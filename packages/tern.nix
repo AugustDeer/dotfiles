@@ -25,12 +25,12 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "tern";
-  version = "0.9.35";
+  version = "0.9.39";
 
   # Tern is distributed through a private waitlist; each archive is added to the store by hand.
   src = requireFile {
     name = "tern-${system}.tar.gz";
-    hash = "sha256-+D6UEiBHdn2kKvCh/chVu/fztq2PGv7kFuqleicTw8I=";
+    hash = "sha256-KCThDDpxQ62PWR2heyXscjuOO17vG6khaDacvcm1E18=";
     message = ''
       Download the Tern ${finalAttrs.version} ${system} archive, then add it to the Nix store with:
 
