@@ -37,13 +37,13 @@ in
     hardware.bluetooth.enable = true;
 
     environment.systemPackages = with pkgs; [
-      vim
-      wget
+      binutils
       file
       jq
-      unzip
-
       python3
+      unzip
+      vim
+      wget
     ];
 
     users = {
