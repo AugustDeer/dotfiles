@@ -105,7 +105,9 @@ stdenv.mkDerivation (finalAttrs: {
       }" \
       --prefix GST_PLUGIN_SYSTEM_PATH_1_0 : "${lib.getLib gst_all_1.gst-plugins-base}/lib/gstreamer-1.0" \
       --prefix GIO_EXTRA_MODULES : "${glib-networking}/lib/gio/modules" \
-      --prefix XDG_DATA_DIRS : "${gsettings-desktop-schemas}/share/gsettings-schemas/${gsettings-desktop-schemas.name}"
+      --prefix XDG_DATA_DIRS : "${gsettings-desktop-schemas}/share/gsettings-schemas/${gsettings-desktop-schemas.name}" \
+      --prefix LD_LIBRARY_PATH : "${lib.getLib stdenv.cc.cc}/lib" \
+      --run 'if [ -d "$HOME/.o2/lib/abkit/lib/gstreamer-1.0" ]; then export GST_PLUGIN_SYSTEM_PATH_1_0="$HOME/.o2/lib/abkit/lib/gstreamer-1.0"; fi'
 
     runHook postInstall
   '';
