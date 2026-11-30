@@ -70,6 +70,7 @@ hl.config({
   },
   render = {
     cm_sdr_eotf = "gamma22",
+    cm_auto_hdr = 0,
   },
 })
 
