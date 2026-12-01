@@ -53,8 +53,9 @@ in
         options = [ "--cmd cd" ];
       };
 
-      uv.enable = true;
+      bun.enable = true;
       npm.enable = true;
+      uv.enable = true;
     };
   };
 }
