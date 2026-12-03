@@ -31,11 +31,11 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "omp";
-  version = "19.4.1";
+  version = "19.4.2";
 
   src = fetchurl {
     url = "https://github.com/can1357/oh-my-pi/releases/download/v${finalAttrs.version}/omp-${platform}";
-    hash = "sha256-R1UGkSxZc5WM6vuMz7GlLvAgikbrN9r3S3Jtf6rQqcw=";
+    hash = "sha256-XsDfOVWWiuALRgK5UxY1RWMd/rO8dT4ljaCl9f6AzTA=";
   };
 
   dontUnpack = true;
