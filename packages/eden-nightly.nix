@@ -12,10 +12,10 @@
 }:
 appimageTools.wrapAppImage (finalAttrs: {
   pname = "eden";
-  version = "0-unstable-2026-11-29";
+  version = "0-unstable-2026-12-03";
   src = fetchurl {
-    url = "https://nightly.eden-emu.dev/v1795995219.ef22d01ad2/Eden-Linux-ef22d01ad2-rog-ally-clang-pgo.AppImage";
-    hash = "sha256-QPQBXk/mTHDqfE2WUSVg01XMgSgnPANM84Xvmi2TfaU=";
+    url = "https://nightly.eden-emu.dev/v1796325034.4ddefde5e1/Eden-Linux-4ddefde5e1-rog-ally-clang-pgo.AppImage";
+    hash = "sha256-3VTCVqqqRrhcHrVt1hkiSUrkr0yVAF1rSe8eOLeBeDU=";
     executable = true; # necessary so --appimage-extract works
   };
 
