@@ -40,7 +40,7 @@ Complete when: the eval gate passes.
 ## Phase 2 — remaining inputs
 
 ```sh
-nix flake update disko flake-parts nix-index-database git-hooks treefmt-nix import-tree
+nix flake update disko llm-agents flake-parts nix-index-database git-hooks treefmt-nix import-tree
 ```
 
 Complete when: the eval gate passes.
@@ -64,6 +64,7 @@ Delta sources:
 | flake-parts                                  | `CHANGELOG.md` in the upstream repo.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
 | git-hooks                                    | Rolling release. Upstream `CHANGELOG.md` is stale (ends 2019) — read the commit log between revs instead. Note: the flake-parts option namespace is `perSystem.pre-commit.*`; that is upstream's naming, not drift in this repo.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
 | treefmt-nix, nix-index-database, import-tree | Commit log between revs.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| llm-agents                                   | Daily automated updates; read the commit log between revs and `packages/omp/hashes.json` for the packaged version.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
 
 Complete when: every moved input has a delta read and every reported breaking
 change is applied or listed in the final report.
@@ -75,7 +76,6 @@ Run from the repo root (the updater scripts edit files by relative path):
 | Package         | How                                                                                                                                                                                                                       |
 | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `eden-nightly`  | `nix run .#eden-nightly.updateScript` — checks the nightly API, prefetches (hash verified), rewrites version+url+hash.                                                                                                    |
-| `omp`           | `nix run .#omp.updateScript` — GitHub latest release, same prefetch-and-rewrite pattern.                                                                                                                                  |
 | `eglantine`     | No updater. Check GitHub releases (Eglantine-Community/Eglantine); on a new version, `nix store prefetch-file --hash-type sha256 --json <asset-url>` and rewrite `version`+`hash` (the URL is templated off the version). |
 | `tern`          | Private waitlist distribution — no upstream to check. Leave alone; when the user supplies a new archive, the procedure is in the `requireFile` message in `packages/tern.nix`.                                            |
 | `pixeloperator` | Frozen font. Skip.                                                                                                                                                                                                        |
@@ -90,9 +90,9 @@ passes.
 
 ## Upstream promotion
 
-For eden-nightly, omp, and eglantine, check the pinned nixpkgs for an upstream
-package — search.nixos.org is a JavaScript app and returns no data to curl, so
-evaluate the attribute directly:
+For eden-nightly and eglantine, check the pinned nixpkgs for an upstream package
+— search.nixos.org is a JavaScript app and returns no data to curl, so evaluate
+the attribute directly:
 
 ```sh
 nix eval --raw github:NixOS/nixpkgs/<pinned-rev>#<pkg>.version
@@ -100,9 +100,7 @@ nix eval --raw github:NixOS/nixpkgs/<pinned-rev>#<pkg>.version
 
 If it resolves, compare its packaging against ours by reading
 `pkgs/by-name/<ab>/<name>/package.nix` at the same rev — patches, wrappers,
-version, license. omp's package wraps the binary with chromium and a
-post-patchelf fixup; a bare upstream package may lack those. Flag candidates in
-the report; never switch without approval.
+version, license. Flag candidates in the report; never switch without approval.
 
 Complete when: each checkable package is classified promoted-or-not, with the
 packaging comparison for any promoted one.
