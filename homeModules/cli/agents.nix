@@ -17,7 +17,8 @@ in
   config = lib.mkIf (cfg.enable && cfg.agents) {
     home.packages = [
       (pkgs.symlinkJoin {
-        inherit (omp) name;
+        pname = "omp-wrapped";
+        inherit (omp) version;
         paths = [ omp ];
         nativeBuildInputs = [ pkgs.makeWrapper ];
         postBuild = ''
