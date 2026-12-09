@@ -1,5 +1,6 @@
 {
   inputs,
+  inputs',
   self',
   config,
   ...
@@ -12,7 +13,7 @@
   home-manager = {
     useGlobalPkgs = true;
     useUserPackages = true;
-    extraSpecialArgs = { inherit inputs self'; };
+    extraSpecialArgs = { inherit inputs inputs' self'; };
     users."${config.my.userName}" = {
       imports = [ inputs.self.homeModules.default ];
       home = {

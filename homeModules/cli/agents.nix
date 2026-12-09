@@ -1,14 +1,13 @@
 {
   config,
   lib,
-  inputs,
+  inputs',
   pkgs,
-  self',
   ...
 }:
 let
   cfg = config.my.shell;
-  omp = inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.omp;
+  inherit (inputs'.llm-agents.packages) omp;
 in
 {
   options.my.shell.agents = (lib.mkEnableOption "coding agents") // {
@@ -28,7 +27,6 @@ in
       })
       pkgs.opencode
       pkgs.pi-coding-agent
-      self'.packages.tern
     ];
   };
 }

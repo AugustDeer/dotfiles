@@ -19,11 +19,16 @@ in
   systems = [ system ];
 
   flake.nixosConfigurations = withSystem system (
-    { pkgs, self', ... }:
+    {
+      pkgs,
+      inputs',
+      self',
+      ...
+    }:
     lib.genAttrs hostNames (
       name:
       inputs.nixpkgs.lib.nixosSystem {
-        specialArgs = { inherit inputs self'; };
+        specialArgs = { inherit inputs inputs' self'; };
         modules = [
           config.flake.nixosModules.default
           inputs.disko.nixosModules.disko

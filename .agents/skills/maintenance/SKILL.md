@@ -77,7 +77,6 @@ Run from the repo root (the updater scripts edit files by relative path):
 | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `eden-nightly`  | `nix run .#eden-nightly.updateScript` — checks the nightly API, prefetches (hash verified), rewrites version+url+hash.                                                                                                    |
 | `eglantine`     | No updater. Check GitHub releases (Eglantine-Community/Eglantine); on a new version, `nix store prefetch-file --hash-type sha256 --json <asset-url>` and rewrite `version`+`hash` (the URL is templated off the version). |
-| `tern`          | Private waitlist distribution — no upstream to check. Leave alone; when the user supplies a new archive, the procedure is in the `requireFile` message in `packages/tern.nix`.                                            |
 | `pixeloperator` | Frozen font. Skip.                                                                                                                                                                                                        |
 
 Never change the kind of version a package tracks — do not step a stable release
