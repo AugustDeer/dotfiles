@@ -26,8 +26,6 @@ in
             --set-default PUPPETEER_EXECUTABLE_PATH "${lib.getExe pkgs.chromium}"
         '';
       })
-      pkgs.opencode
-      pkgs.pi-coding-agent
     ];
   };
 }
